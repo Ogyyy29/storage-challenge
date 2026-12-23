@@ -1,10 +1,16 @@
 'use strict';
-const ru=document.documentElement.lang==='ru', lang=ru?'ru':'en', t=(a,b)=>ru?a:b;
+// Keep both languages on the Live entry point. Ignore the prototype's generic 'lang' key.
+const requested=new URLSearchParams(location.search).get('lang');
+const explicit=requested==='ru'||requested==='en';
+let lang='ru';
 try {
-  if(!ru && !location.search && localStorage.getItem('lang')==='ru') location.replace('index-ru.html'+location.hash);
-  else
-  localStorage.setItem('lang',lang);
+  if(explicit)localStorage.setItem('storage-challenge.language',requested);
+  if(!explicit&&!location.pathname.endsWith('/index-ru.html')&&localStorage.getItem('storage-challenge.language')==='en')lang='en';
 } catch {}
+if(explicit)lang=requested;
+document.documentElement.lang=lang;
+const ru=lang==='ru', t=(a,b)=>ru?a:b;
+if('scrollRestoration' in history)history.scrollRestoration='manual';
 const $=id=>document.getElementById(id);
 const el=(tag,value,cls)=>{const a=document.createElement(tag);if(value!=null)a.textContent=value;if(cls)a.className=cls;return a};
 const icon=name=>{const i=el('i',null,'icon');i.style.setProperty('--icon','url("icons/'+name+'.svg")');return i};
@@ -27,12 +33,13 @@ for(const [id,title] of Object.entries(pages)){
 }
 for(const a of document.querySelectorAll('.langs a')){
   a.classList.toggle('active',a.lang===lang);
-  a.onclick=()=>{try{localStorage.setItem('lang',a.lang)}catch{} a.hash=location.hash};
+  if(a.lang===lang)a.setAttribute('aria-current','true');
 }
 function route(){
   const id=Object.hasOwn(pages,location.hash.slice(1))?location.hash.slice(1):'home';
   for(const key of Object.keys(pages))$(key).hidden=key!==id;
   for(const a of $('nav').children)a.classList.toggle('active',a.hash==='#'+id);
+  for(const a of document.querySelectorAll('.langs a'))a.hash=id==='home'?'':'#'+id;
   scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);route();
