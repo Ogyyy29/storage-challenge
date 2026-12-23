@@ -1,16 +1,14 @@
-# Storage Challenge — website
+# Storage Challenge Live
 
-Upload all files inside this folder to the root of a public GitHub repository named `storage-challenge`. Enable Settings → Pages → Deploy from a branch → main → / (root) → Save. Enable Issues if needed. The Pages site is informational only; the app is not yet implemented.
+Статический сайт для GitHub Pages. Публикация из ветки main, каталог /.
+Адрес — https://ogyyy29.github.io/storage-challenge/
 
-URLs after publication (replace USERNAME):
-- Home: https://USERNAME.github.io/storage-challenge/
-- Terms: https://USERNAME.github.io/storage-challenge/terms.html
-- Privacy: https://USERNAME.github.io/storage-challenge/privacy.html
+Сайт показывает опубликованный владельцем снимок из Supabase. Доступ для зрителей только на чтение. В исходниках разрешён только публичный ключ. Никогда не загружайте сюда данные входа владельца или токены TikTok.
 
-The legal pages are draft documents for sandbox testing, not verified legal compliance. Before public release, update actual operator identity, private contact, and data handling. Do not upload TikTok client secrets or access tokens.
+## Установка
 
-## Russian / English
-All three pages have an EN / RU language switch. Russian pages: index-ru.html, terms-ru.html, privacy-ru.html. Navigation stays in the selected language. Existing English URLs remain unchanged for TikTok. Upload all nine files (replacing the existing ones if already published).
+Распакуйте архив. Скопируйте содержимое папки в корень репозитория Ogyyy29/storage-challenge, заменяя одноимённые файлы. Не загружайте сам архив вместо файлов. В GitHub откройте Settings → Pages и проверьте main, / (root). Отправьте изменения в main. Сборка фронтенда не нужна. Файлы vendor содержат локальную копию supabase-js 2.49.8. Значки Lucide, лицензии в vendor.
 
-## По-русски
-Загрузите все файлы в корень репозитория. Переключатель EN / RU расположен в шапке каждой страницы. Для TikTok используйте исходные английские ссылки.
+Для проверки установите Playwright в отдельное окружение и выполните `node tests/browser.cjs` из корня проекта. Путь к Chromium задайте переменной CHROME. В тесте сетевые ответы и события воспроизводятся локально, снимки интерфейса помечены TEST / DEMO. Реальная страница не использует тестовые данные.
+
+Выполните live.sql и verify.sql из релиза программы по инструкции LIVE.md. До первой отправки отображается ожидание. Если канал Postgres Changes не работает, сайт запрашивает снимок с интервалом от минуты до пяти минут со случайным смещением. Каждая пятая попытка проверяет канал снова. При скрытии вкладки подписка и таймеры останавливаются. Сайт не может гарантировать доступность при исчерпании бесплатной квоты.
